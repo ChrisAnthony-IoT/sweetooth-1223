@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our Anniversary</title>
+<style>
+:root{--bg:#fff5f6;--card:#fff;--text:#3b1f2b;--muted:#8a6573;--accent:#e0446a;--accent2:#ffd1dc;--ok:#2e9e6b;--bad:#d64545;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1015;--card:#2a1820;--text:#fbe9ee;--muted:#c89aa9;--accent:#ff6b8f;--accent2:#4a2433;--ok:#5fd29b;--bad:#ff7a7a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1015;--card:#2a1820;--text:#fbe9ee;--muted:#c89aa9;--accent:#ff6b8f;--accent2:#4a2433;--ok:#5fd29b;--bad:#ff7a7a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;padding:16px}
+.wrap{max-width:500px;margin:0 auto}
+.card{background:var(--card);border-radius:24px;padding:26px 22px;box-shadow:0 10px 40px rgba(224,68,106,.16);text-align:center;margin-bottom:14px}
+h1{font-size:1.9rem;margin:.2em 0;line-height:1.2}
+h2{font-size:1.25rem;margin:.5em 0 .9em;line-height:1.35}
+p{color:var(--muted);line-height:1.55}
+.big{font-size:3rem}
+button,input{font:inherit}
+button{cursor:pointer;border:2px solid var(--accent2);background:transparent;color:var(--text);border-radius:14px;padding:12px 16px;width:100%;margin:6px 0;text-align:left;transition:.15s}
+button:hover:not(:disabled){border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;text-align:center;font-weight:bold;margin-top:14px}
+button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent)}
+input{width:100%;padding:13px 14px;margin:6px 0;border-radius:14px;border:2px solid var(--accent2);background:transparent;color:var(--text)}
+input:focus{outline:none;border-color:var(--accent)}
+.err{color:var(--bad);min-height:1.4em;margin:4px 0}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{text-align:center;margin:0;border-radius:999px;padding:10px}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.counter{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.counter div{background:var(--accent2);border-radius:16px;padding:12px 8px;min-width:76px}
+.counter b{display:block;font-size:1.8rem;color:var(--accent)}
+.counter span{font-size:.75rem;color:var(--muted)}
+.tl{position:relative;text-align:left;margin:18px 0 0 12px;padding-left:22px;border-left:3px solid var(--accent2)}
+.tl .ev{position:relative;margin-bottom:22px}
+.tl .ev::before{content:"";position:absolute;left:-30px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--accent)}
+.tl small{color:var(--accent);font-weight:bold}
+.tl p{margin:.2em 0}
+.bar{height:8px;background:var(--accent2);border-radius:8px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .4s}
+.meta{font-size:.85rem;color:var(--muted);text-align:right}
+.fb{min-height:2.6em;font-style:italic;color:var(--muted);margin:8px 0 0}
+.hand{background:var(--accent2);border-radius:18px;padding:14px;margin-top:14px}
+.hand h3{margin:0 0 8px;font-size:1rem}
+.arena{position:relative;height:104px}
+.arena button{width:46%;position:absolute;top:8px;text-align:center;transition:left .18s,top .18s;background:var(--card)}
+#yes{left:2%}#no{left:52%}
+.hidden{display:none}
+.letter{text-align:left;white-space:pre-line;line-height:1.75;color:var(--text);font-style:italic}
+.heart{position:fixed;bottom:-30px;animation:up 4s linear forwards;pointer-events:none;font-size:22px;z-index:9}
+@keyframes up{to{transform:translateY(-110vh) rotate(20deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+// ✏️ EDIT THESE with your real details.
+var C = {
+  user:"nyse", pass:"07232025",   // login (hint shown on screen)
+  hint:"Hint: When love blooms 🌸",
+  her:"Sweetheart", you:"Your Name",
+  start:"2025-07-23",                 // date you became a couple (YYYY-MM-DD)
+  timeline:[
+    {d:"Jul 23, 2025 · Day one", t:"Our first date, and the start of everything."},
+    {d:"Aug 2025 · Month 1", t:"Late-night calls and a smile I couldn’t hide."},
+    {d:"Sep 2025 · Month 2", t:"Our first night walk, talking about everything and nothing."},
+    {d:"Oct 2025 · Month 3", t:"Sharing dessert because you’re my Sweetooth."},
+    {d:"Nov 2025 · Month 4", t:"Learning each other’s little habits, and loving them."},
+    {d:"Dec 2025 · Month 5", t:"Our first Christmas season together."},
+    {d:"Jan 2026 · Month 6", t:"Half a year of you. Best decision I ever made."},
+    {d:"Feb 2026 · Month 7", t:"Our first Valentine’s together."},
+    {d:"Mar 2026 · Month 8", t:"Every day felt easier and brighter with you."},
+    {d:"Apr 2026 · Month 9", t:"Silly inside jokes only we understand."},
+    {d:"May 2026 · Month 10", t:"Adventures big and small, always side by side."},
+    {d:"Jun 2026 · Month 11", t:"You became my favorite part of every day."},
+    {d:"Jul 2026 · Month 12", t:"One whole year together. 🎉"},
+    {d:"Aug 2026 · Month 13", t:"Starting year two, even more in love."},
+    {d:"Sep 2026 · Month 14", t:"Comfort, laughter, and home in your arms."},
+    {d:"Oct 2026 · Month 15", t:"Still choosing you, every single day."},
+    {d:"Nov 2026 · Month 16", t:"Sixteen months, and I’d choose you all over again."}
+  ],
+  questions:[
+    {q:"Where did our love story begin on our very first date?", a:["Over coffee at a café","At the movies, sharing popcorn","At the park, just the two of us","Over a shared dessert"], c:2, fb:"The park, with you. That was all I needed."},
+    {q:"What did we do on our first night walk together?", a:["Sharing each other’s day and talking about our dreams together","Raced each other home","Walked in silence, hand in hand","Got lost and laughed all night"], c:0, fb:"That night I knew I wanted every night with you."},
+    {q:"What was the first meal we ever shared together?", a:["Pizza on the sidewalk","A simple dinner with you","Ramen on a rainy night","Burgers and fries"], c:1, fb:"Just a simple dinner, and still the best meal ever."},
+    {q:"What was the very first thing I noticed about you?", a:["Your smile","Your laugh","Your eyes","Your kindness"], c:3, fb:"Your kindness. It still melts my heart every day."},
+    {q:"Last question: what do I love most about you?", a:["Your smile","Your caring heart","The way you make me feel at home","Everything about you, always"], c:3, fb:"Everything. Always. 💕"}
+  ],
+  letter:"My love,\n\nSeventeen months. It still feels like yesterday that we sat in the park on our first date, and somehow every day since has been better than the last.\n\nThank you for every night walk, every shared dessert, and every little moment that made me fall deeper. You are my sweetest habit, my safest place, and my favorite person to come home to.\n\nI don’t know what the future holds, but I know I want you in every part of it. Happy 17th monthsary, my love. I love you, today and always.\n\nForever yours,\n"
+};
+var app=document.getElementById("app"),tab="home",qi=0,score=0,tick;
+function $(id){return document.getElementById(id)}
+function hearts(){for(var n=0;n<16;n++)(function(n){setTimeout(function(){var h=document.createElement("span");h.className="heart";h.textContent=["💕","💖","💗","❤️"][n%4];h.style.left=Math.random()*95+"vw";document.body.appendChild(h);setTimeout(function(){h.remove()},4200)},n*130)})(n)}
+function login(){
+  app.innerHTML='<div class="card"><div class="big">💌</div><h1>Sweetooth</h1><p>Please log in to open your anniversary surprise.</p><input id="u" placeholder="Username" autocapitalize="none" autocomplete="off"><input id="p" type="password" placeholder="Password"><div class="err" id="e"></div><p style="font-size:.85rem">'+C.hint+'</p><button class="primary" id="go">Log in</button></div>';
+  $("go").onclick=function(){
+    var nz=function(s){return s.toLowerCase().replace(/[^a-z0-9]/g,"")};
+    if(nz($("u").value)===nz(C.user)&&nz($("p").value)===nz(C.pass)){shell()}
+    else{$("e").textContent="You don’t love me, love? 💔"}
+  };
+  $("p").onkeydown=function(e){if(e.key==="Enter")$("go").click()};
+}
+var unlocked=false,locked=false,stage="q",tries=0,run=0;
+function shell(){
+  app.innerHTML='<div class="tabs"><button id="t1">Our Story</button><button id="t2">Quiz</button><button id="t3">Letter</button></div><div id="view"></div>';
+  $("t1").onclick=function(){tab="home";render()};
+  $("t2").onclick=function(){tab="quiz";qi=0;score=0;stage="q";run++;render()};
+  $("t3").onclick=function(){if(unlocked){tab="letter";render()}else{var b=$("t3");b.textContent="Finish the quiz first 💕";setTimeout(function(){b.textContent="Letter 🔒"},1800)}};
+  render();
+}
+function render(){
+  clearInterval(tick);
+  $("t1").className=tab==="home"?"on":"";$("t2").className=tab==="quiz"?"on":"";$("t3").className=tab==="letter"?"on":"";
+  $("t3").textContent=unlocked?"Letter 💌":"Letter 🔒";
+  tab==="home"?home():tab==="quiz"?quiz():letter();
+}
+function home(){
+  var h='<div class="card"><div class="big">💕</div><h1>Together for</h1><div class="counter"><div><b id="d">0</b><span>days</span></div><div><b id="h">0</b><span>hours</span></div><div><b id="m">0</b><span>min</span></div></div><p>Every second with you counts, '+C.her+'.</p></div><div class="card"><h2>Our story</h2><div class="tl">';
+  C.timeline.forEach(function(e){h+='<div class="ev"><small>'+e.d+'</small><p>'+e.t+'</p></div>'});
+  h+='</div></div>';$("view").innerHTML=h;
+  function up(){var ms=Date.now()-new Date(C.start+"T00:00:00").getTime();if(ms<0)ms=0;
+    $("d").textContent=Math.floor(ms/864e5);$("h").textContent=Math.floor(ms/36e5)%24;$("m").textContent=Math.floor(ms/6e4)%60}
+  up();tick=setInterval(up,1000);
+}
+function quiz(){
+  if(stage==="r")return result();
+  if(stage==="b")return bonus();
+  var Q=C.questions[qi];locked=false;
+  var h='<div class="card"><div class="bar"><i style="width:'+(qi/C.questions.length*100)+'%"></i></div><div class="meta">Question '+(qi+1)+' of '+C.questions.length+'</div><h2>'+Q.q+'</h2>';
+  Q.a.forEach(function(t,k){h+='<button data-k="'+k+'">'+t+'</button>'});
+  h+='<p class="fb" id="fb"></p></div>';
+  $("view").innerHTML=h;
+  $("view").querySelectorAll("button[data-k]").forEach(function(b){b.onclick=function(){pick(+b.dataset.k)}});
+}
+function pick(k){
+  if(locked)return;locked=true;
+  var Q=C.questions[qi],ok=k===Q.c,my=run;if(ok)score++;
+  $("view").querySelectorAll("button[data-k]").forEach(function(b){var n=+b.dataset.k;b.disabled=true;if(n===Q.c)b.classList.add("right");else if(n===k)b.classList.add("wrong")});
+  $("fb").textContent=(ok?"Yes! ":"Not quite. ")+Q.fb;
+  setTimeout(function(){
+    if(my!==run||tab!=="quiz")return;
+    qi++;if(qi>=C.questions.length)stage="r";quiz();
+  },1700);
+}
+function result(){
+  var n=C.questions.length,s=score,m;
+  if(s<3)m="You forget me na ba?";else if(s===3)m="WAT!!!!😞";else if(s===4)m="😁";else m="Is this true?";
+  var hr="";for(var i=0;i<n;i++)hr+=i<s?"❤️":"🤍";
+  $("view").innerHTML='<div class="card"><h2>Your Love Dashboard</h2><div class="counter"><div><b>'+s+'</b><span>correct</span></div><div><b>'+(n-s)+'</b><span>wrong</span></div><div><b>'+Math.round(s/n*100)+'%</b><span>score</span></div></div><div class="big" style="font-size:2rem">'+hr+'</div><h1>'+m+'</h1><button class="primary" id="nx">Continue 💕</button></div>';
+  $("nx").onclick=function(){stage="b";quiz()};
+}
+function bonus(){
+  $("view").innerHTML='<div class="card"><div class="big">😏</div><h2>Last bonus question</h2><h1>Is your bf handsome?</h1><div class="hand"><div class="arena" id="ar"><button id="yes">Yes 😍</button><button id="no">No</button></div><div class="fb" id="hf"></div></div></div>';
+  tries=0;
+  $("yes").onclick=function(){unlocked=true;tab="letter";hearts();render()};
+  var no=$("no"),ar=$("ar"),says=["Nope 😏","Too slow!","Nice try 😂","Are you sure?","Think again 💕","Still no? 🙈"];
+  function dodge(e){if(e)e.preventDefault();tries++;
+    var w=ar.clientWidth-no.offsetWidth,hh=ar.clientHeight-no.offsetHeight;
+    no.style.left=Math.max(0,Math.random()*w)+"px";no.style.top=Math.max(0,Math.random()*hh)+"px";
+    no.textContent=says[tries%says.length];$("hf").textContent=tries>3?"The “No” button is shy. Just press Yes. 😘":""}
+  no.addEventListener("pointerenter",dodge);no.addEventListener("touchstart",dodge,{passive:false});no.addEventListener("pointerdown",dodge);no.addEventListener("click",dodge);
+}
+function letter(){
+  $("view").innerHTML='<div class="card"><div class="big">💌</div><h1>Happy 17th Monthsary, Sweetooth 💖</h1><div class="letter">'+C.letter.replace(/</g,"&lt;")+C.you+'</div></div>';
+}
+login();
+</script>
+</body>
+</html>
