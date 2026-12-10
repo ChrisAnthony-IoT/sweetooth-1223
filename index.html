@@ -13,8 +13,11 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;padding:16px}
 .wrap{max-width:500px;margin:0 auto}
-/* NEW: photo background for the home page */
+/* Photo background on every tab after login */
 body.photo{background-image:linear-gradient(color-mix(in srgb,var(--bg) 30%,transparent),color-mix(in srgb,var(--bg) 30%,transparent)),var(--photo);background-size:cover;background-position:center;background-attachment:fixed}
+/* See-through frosted cards so the photo shows */
+body.photo .card{background:color-mix(in srgb,var(--card) 55%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+body.photo p,body.photo .meta,body.photo .counter span,body.photo .fb{color:var(--text)}
 .card{background:var(--card);border-radius:24px;padding:26px 22px;box-shadow:0 10px 40px rgba(224,68,106,.16);text-align:center;margin-bottom:14px}
 h1{font-size:1.9rem;margin:.2em 0;line-height:1.2}
 h2{font-size:1.25rem;margin:.5em 0 .9em;line-height:1.35}
@@ -63,14 +66,14 @@ input:focus{outline:none;border-color:var(--accent)}
 var C = {
   user:"nyse", pass:"07232025",   // login (hint shown on screen)
   hint:"Hint: When love blooms 🌸",
-  her:"Sweetheart", you:"Chris Anthony",
-  photo:"05dec5d8-ab68-4f02-af92-801ae4f2b860.jpg",   // NEW: background photo for the home page
+  her:"Sweetooth", you:"Chris Anthony",
+  photo:"05dec5d8-ab68-4f02-af92-801ae4f2b860.jpg",   // background photo (leave "" for no photo)
   start:"2025-07-23",                 // date you became a couple (YYYY-MM-DD)
   timeline:[
     {d:"Jul 23, 2025 · Day one", t:"Our first date, and the start of everything."},
     {d:"Aug 2025 · Month 1", t:"Late-night calls and a smile I couldn’t hide."},
     {d:"Sep 2025 · Month 2", t:"Our first night walk, talking about everything and nothing."},
-    {d:"Oct 2025 · Month 3", t:"Sharing dessert because you’re my Sweetooth."},
+    {d:"Oct 2025 · Month 3", t:"Our first dinner together, simple and perfect."},
     {d:"Nov 2025 · Month 4", t:"Learning each other’s little habits, and loving them."},
     {d:"Dec 2025 · Month 5", t:"Our first Christmas season together."},
     {d:"Jan 2026 · Month 6", t:"Half a year of you. Best decision I ever made."},
@@ -118,9 +121,9 @@ function render(){
   clearInterval(tick);
   $("t1").className=tab==="home"?"on":"";$("t2").className=tab==="quiz"?"on":"";$("t3").className=tab==="letter"?"on":"";
   $("t3").textContent=unlocked?"Letter 💌":"Letter 🔒";
-  /* NEW: show the photo only on the home page */
+  /* Show the photo on every tab after login */
   if(C.photo)document.body.style.setProperty("--photo","url('"+C.photo+"')");
-  document.body.classList.toggle("photo",tab==="home"&&!!C.photo);
+  document.body.classList.toggle("photo",!!C.photo);
   tab==="home"?home():tab==="quiz"?quiz():letter();
 }
 function home(){
