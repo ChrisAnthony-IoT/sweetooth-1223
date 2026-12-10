@@ -13,6 +13,8 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;padding:16px}
 .wrap{max-width:500px;margin:0 auto}
+/* NEW: photo background for the home page */
+body.photo{background-image:linear-gradient(color-mix(in srgb,var(--bg) 30%,transparent),color-mix(in srgb,var(--bg) 30%,transparent)),var(--photo);background-size:cover;background-position:center;background-attachment:fixed}
 .card{background:var(--card);border-radius:24px;padding:26px 22px;box-shadow:0 10px 40px rgba(224,68,106,.16);text-align:center;margin-bottom:14px}
 h1{font-size:1.9rem;margin:.2em 0;line-height:1.2}
 h2{font-size:1.25rem;margin:.5em 0 .9em;line-height:1.35}
@@ -62,6 +64,7 @@ var C = {
   user:"nyse", pass:"07232025",   // login (hint shown on screen)
   hint:"Hint: When love blooms 🌸",
   her:"Sweetheart", you:"Chris Anthony",
+  photo:"05dec5d8-ab68-4f02-af92-801ae4f2b860.jpg",   // NEW: background photo for the home page
   start:"2025-07-23",                 // date you became a couple (YYYY-MM-DD)
   timeline:[
     {d:"Jul 23, 2025 · Day one", t:"Our first date, and the start of everything."},
@@ -115,6 +118,9 @@ function render(){
   clearInterval(tick);
   $("t1").className=tab==="home"?"on":"";$("t2").className=tab==="quiz"?"on":"";$("t3").className=tab==="letter"?"on":"";
   $("t3").textContent=unlocked?"Letter 💌":"Letter 🔒";
+  /* NEW: show the photo only on the home page */
+  if(C.photo)document.body.style.setProperty("--photo","url('"+C.photo+"')");
+  document.body.classList.toggle("photo",tab==="home"&&!!C.photo);
   tab==="home"?home():tab==="quiz"?quiz():letter();
 }
 function home(){
