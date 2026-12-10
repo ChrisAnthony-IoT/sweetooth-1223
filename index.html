@@ -55,7 +55,9 @@ input:focus{outline:none;border-color:var(--accent)}
 #yes{left:2%}#no{left:52%}
 /* Pop-up window */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
-.modal .card,body.photo .modal .card{max-width:340px;width:100%;margin:0;background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}
+.modal .card,body.photo .modal .card{max-width:340px;width:100%;margin:0;background:color-mix(in srgb,var(--card) 50%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.modal button,.modal button.primary{background:#b8b5ff;border-color:#b8b5ff;color:#2b2250;text-align:center;font-weight:bold}
+.modal button:hover:not(:disabled){background:#a8a4ff;border-color:#a8a4ff}
 .hidden{display:none}
 .letter{text-align:left;white-space:pre-line;line-height:1.75;color:var(--text);font-style:italic}
 .heart{position:fixed;bottom:-30px;animation:up 4s linear forwards;pointer-events:none;font-size:22px;z-index:30}
@@ -175,7 +177,7 @@ function bonus(){
     document.body.appendChild(m);
     $("sure").onclick=function(){m.remove();unlocked=true;tab="letter";hearts();render()};
     $("nope").onclick=function(){
-      m.innerHTML='<div class="card" style="color:#fff;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url(minion.png) center/cover;min-height:300px;display:flex;flex-direction:column;justify-content:center"><h2 style="color:#fff;text-shadow:0 2px 6px #000">Take another quiz as your punishment 😈</h2><p style="color:#fff;text-shadow:0 2px 6px #000;font-size:1.05rem">Make sure you answer it correctly this time, and I’m kinda feeling suspicious here 🤨</p></div>';
+      m.innerHTML='<div class="card" style="border:3px solid #b8b5ff;color:#fff;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url(minion.png) center/cover;min-height:300px;display:flex;flex-direction:column;justify-content:center"><h2 style="color:#fff;text-shadow:0 2px 6px #000">Take another quiz as your punishment 😈</h2><p style="color:#fff;text-shadow:0 2px 6px #000;font-size:1.05rem">Make sure you answer it correctly this time, and I’m kinda feeling suspicious here 🤨</p></div>';
       setTimeout(function(){m.remove();qi=0;score=0;stage="q";run++;tab="quiz";render()},5500);
     };
   }
